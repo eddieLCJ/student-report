@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Performance Intelligence</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/xlsx/dist/xlsx.full.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/echarts/dist/echarts.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+<body>
+
+    <div class="main-wrapper">
+        <header class="app-header">
+            <div class="logo-area">
+                <img src="logo.png" alt="EdUHK Logo" class="school-logo"> 
+            </div>
+            <div class="title-area">
+                <h1>Student Performance Insight</h1>
+                <p class="subtitle">Data-driven Competency Analysis System</p>
+            </div>
+        </header>
+
+        <div class="container" id="report-container">
+            
+            <div class="control-panel">
+                <div class="input-group upload-group">
+                    <label class="input-label">Data Source</label>
+                    <label for="excel-file" class="custom-file-btn">
+                        📂 Upload Excel
+                    </label>
+                    <input type="file" id="excel-file" accept=".xlsx, .xls" />
+                </div>
+
+                <div id="controls" class="input-group select-group" style="display: none;">
+                    <label class="input-label">Select Student</label>
+                    <div class="select-wrapper">
+                        <select id="student-select">
+                            <option value="">Choose a student...</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div id="student-info" class="student-header" style="display: none;">
+                <div class="info-item">
+                    <span class="label">Name</span>
+                    <span class="value" id="display-name">--</span>
+                </div>
+                <div class="info-item">
+                    <span class="label">Student ID</span>
+                    <span class="value" id="display-id">--</span>
+                </div>
+            </div>
+
+            <div id="analysis-content" class="dashboard-grid" style="display: none;">
+                
+                <div class="grid-item chart-section">
+                    <h3>Competency Radar</h3>
+                    <div id="radar-chart"></div>
+                </div>
+
+                <div class="grid-item report-section">
+                    <div id="score-report"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-actions">
+            <button id="download-btn" class="action-btn" disabled>Export PDF Report</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
